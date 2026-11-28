@@ -5,43 +5,106 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>سامانه هوشمند برنامه هفتگی مدرسه</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#1e40af">
+    <meta name="theme-color" content="#1e40af" id="metaThemeColor">
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
         :root {
             --primary: #2563eb;
-            --primary-dark: #1e40af;
+            --primary-dark: #1e3a8a;
+            --primary-mid: #1d4ed8;
             --primary-light: #eff6ff;
+            --primary-border: rgba(37, 99, 235, 0.35);
+            --primary-shadow: rgba(37, 99, 235, 0.28);
+
             --bg: #f1f5f9;
             --card: #ffffff;
             --text: #0f172a;
             --text-secondary: #475569;
             --border: #e2e8f0;
+
             --success-bg: #ecfdf5;
             --success-border: #a7f3d0;
             --success-text: #065f46;
+
             --danger-bg: #fef2f2;
             --danger-border: #fecaca;
             --danger-text: #991b1b;
-            --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+
+            --warn-bg: #fffbeb;
+            --warn-border: #fde68a;
+            --warn-text: #92400e;
+
+            --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
         }
 
+        /* تم‌های رنگی قابل انتخاب */
+        body[data-color="emerald"] {
+            --primary: #059669;
+            --primary-dark: #064e3b;
+            --primary-mid: #047857;
+            --primary-light: #ecfdf5;
+            --primary-border: rgba(5, 150, 105, 0.35);
+            --primary-shadow: rgba(5, 150, 105, 0.28);
+        }
+
+        body[data-color="purple"] {
+            --primary: #7c3aed;
+            --primary-dark: #4c1d95;
+            --primary-mid: #6d28d9;
+            --primary-light: #f5f3ff;
+            --primary-border: rgba(124, 58, 237, 0.35);
+            --primary-shadow: rgba(124, 58, 237, 0.28);
+        }
+
+        body[data-color="amber"] {
+            --primary: #d97706;
+            --primary-dark: #78350f;
+            --primary-mid: #b45309;
+            --primary-light: #fffbeb;
+            --primary-border: rgba(217, 119, 6, 0.35);
+            --primary-shadow: rgba(217, 119, 6, 0.28);
+        }
+
+        body[data-color="crimson"] {
+            --primary: #e11d48;
+            --primary-dark: #881337;
+            --primary-mid: #be123c;
+            --primary-light: #fff1f2;
+            --primary-border: rgba(225, 29, 72, 0.35);
+            --primary-shadow: rgba(225, 29, 72, 0.28);
+        }
+
+        body[data-color="teal"] {
+            --primary: #0891b2;
+            --primary-dark: #164e63;
+            --primary-mid: #0e7490;
+            --primary-light: #ecfeff;
+            --primary-border: rgba(8, 145, 178, 0.35);
+            --primary-shadow: rgba(8, 145, 178, 0.28);
+        }
+
+        /* حالت شب (Dark Mode) سازگار با همه پالت‌های رنگی */
         body.dark-mode {
-            --primary: #3b82f6;
-            --primary-dark: #1d4ed8;
-            --primary-light: #1e293b;
             --bg: #0b1120;
             --card: #131c31;
             --text: #f8fafc;
             --text-secondary: #94a3b8;
             --border: #1e293b;
+            --primary-light: rgba(255, 255, 255, 0.05);
+
             --success-bg: rgba(16, 185, 129, 0.12);
             --success-border: rgba(16, 185, 129, 0.3);
             --success-text: #34d399;
+
             --danger-bg: rgba(239, 68, 68, 0.12);
             --danger-border: rgba(239, 68, 68, 0.3);
             --danger-text: #f87171;
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+
+            --warn-bg: rgba(245, 158, 11, 0.14);
+            --warn-border: rgba(245, 158, 11, 0.32);
+            --warn-text: #fbbf24;
+
+            --shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
         }
 
         * {
@@ -54,27 +117,29 @@
             background-color: var(--bg);
             color: var(--text);
             margin: 0;
-            padding: 0 0 40px 0;
-            line-height: 1.6;
-            transition: background-color 0.25s, color 0.25s;
+            padding: 0;
+            line-height: 1.65;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         /* Header */
         .app-header {
-            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
             color: #ffffff;
-            padding: 20px 16px 28px 16px;
-            border-bottom-left-radius: 24px;
-            border-bottom-right-radius: 24px;
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+            padding: 22px 16px 34px 16px;
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
+            box-shadow: 0 8px 24px var(--primary-shadow);
+            transition: background 0.3s ease;
         }
 
         .header-top {
-            max-width: 860px;
+            max-width: 880px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
         }
 
         .header-title h1 {
@@ -86,30 +151,106 @@
         .header-title p {
             margin: 4px 0 0 0;
             font-size: 0.82rem;
-            opacity: 0.88;
+            opacity: 0.9;
         }
 
-        .theme-btn {
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #fff;
-            width: 40px;
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .header-btn {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
             height: 40px;
+            padding: 0 12px;
             border-radius: 12px;
-            font-size: 1.15rem;
+            font-size: 0.85rem;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 6px;
+            backdrop-filter: blur(6px);
+            transition: transform 0.15s, background 0.2s;
+        }
+
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .header-btn.icon-only {
+            width: 40px;
+            padding: 0;
+            font-size: 1.1rem;
+        }
+
+        /* Theme Customizer Drawer */
+        .theme-panel {
+            max-width: 880px;
+            margin: 14px auto 0 auto;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 16px;
+            padding: 12px 14px;
+            backdrop-filter: blur(8px);
+        }
+
+        .theme-panel-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .color-swatches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .swatch-btn {
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .swatch-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: #ffffff;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .swatch-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid rgba(0, 0, 0, 0.15);
         }
 
         .container {
-            max-width: 860px;
-            margin: -18px auto 0 auto;
+            max-width: 880px;
+            margin: -20px auto 0 auto;
             padding: 0 14px;
         }
 
-        /* Main Mode Switcher Tabs */
+        /* Main Mode Tabs */
         .mode-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -126,10 +267,10 @@
             border: none;
             background: transparent;
             color: var(--text-secondary);
-            padding: 11px 10px;
+            padding: 12px 10px;
             border-radius: 12px;
             font-size: 0.92rem;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
             transition: all 0.2s;
             display: flex;
@@ -141,7 +282,7 @@
         .mode-tab.active {
             background: var(--primary);
             color: #ffffff;
-            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+            box-shadow: 0 4px 12px var(--primary-shadow);
         }
 
         /* Control Panel Card */
@@ -156,7 +297,7 @@
 
         .control-label {
             display: block;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 700;
             margin-bottom: 8px;
             color: var(--text-secondary);
@@ -205,7 +346,7 @@
 
         .pill-btn {
             flex: 1;
-            min-width: 75px;
+            min-width: 78px;
             padding: 10px 12px;
             border-radius: 12px;
             border: 1.5px solid var(--border);
@@ -222,6 +363,7 @@
             background: var(--primary);
             border-color: var(--primary);
             color: #ffffff;
+            box-shadow: 0 3px 10px var(--primary-shadow);
         }
 
         /* Teacher Overview & 5-Day Status Bar */
@@ -285,7 +427,7 @@
             border-radius: 12px;
             text-align: center;
             font-size: 0.78rem;
-            font-weight: 700;
+            font-weight: 800;
             border: 1px solid transparent;
         }
 
@@ -370,7 +512,7 @@
             padding: 14px;
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 660px) {
             .slots-container {
                 grid-template-columns: 1fr;
             }
@@ -381,12 +523,14 @@
             padding: 12px;
             border: 1.5px solid var(--border);
             background: var(--bg);
-            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .slot-box.filled {
             background: var(--primary-light);
-            border-color: rgba(37, 99, 235, 0.35);
+            border-color: var(--primary-border);
         }
 
         .slot-box.free {
@@ -398,9 +542,10 @@
             font-size: 0.76rem;
             font-weight: 700;
             color: var(--text-secondary);
-            margin-bottom: 4px;
+            margin-bottom: 6px;
             display: flex;
             justify-content: space-between;
+            align-items: center;
         }
 
         .slot-main-title {
@@ -416,22 +561,43 @@
             margin-top: 3px;
         }
 
+        .shared-badge {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            background: var(--warn-bg);
+            color: var(--warn-text);
+            border: 1px solid var(--warn-border);
+            padding: 2px 8px;
+            border-radius: 8px;
+            width: fit-content;
+        }
+
+        .dual-divider {
+            border-top: 1px dashed var(--primary-border);
+            margin: 10px 0;
+            padding-top: 10px;
+        }
+
         .clickable-teacher {
             display: inline-block;
             margin-top: 6px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: var(--primary);
             background: var(--card);
-            padding: 3px 10px;
+            padding: 4px 10px;
             border-radius: 8px;
             border: 1px solid var(--border);
             cursor: pointer;
+            transition: all 0.15s;
         }
 
         .clickable-teacher:hover {
             background: var(--primary);
-            color: #fff;
+            color: #ffffff;
+            border-color: var(--primary);
         }
 
         .prayer-strip {
@@ -487,11 +653,50 @@
             display: none !important;
         }
 
+        /* Elaborate Multi-Part Footer */
         .app-footer {
+            max-width: 880px;
+            margin: 36px auto 24px auto;
+            padding: 0 14px;
+        }
+
+        .footer-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--shadow);
             text-align: center;
-            margin-top: 30px;
-            font-size: 0.8rem;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed var(--border);
+            font-size: 0.84rem;
             color: var(--text-secondary);
+        }
+
+        .footer-credit {
+            padding-top: 14px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .footer-credit span {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .footer-sub {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
         }
     </style>
     <script>
@@ -500,7 +705,7 @@
         }
     </script>
 </head>
-<body>
+<body data-color="blue">
 
 <header class="app-header">
     <div class="header-top">
@@ -508,7 +713,42 @@
             <h1>📅 برنامه هفتگی دبیران و کلاس‌ها</h1>
             <p>مشاهده روزهای حضور دبیران و برنامه پایه‌های هفتم، هشتم و نهم</p>
         </div>
-        <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="تغییر حالت شب و روز">🌙</button>
+        <div class="header-actions">
+            <button class="header-btn" onclick="toggleThemePanel()" title="انتخاب رنگ و تم برنامه">
+                🎨 تغییر تم
+            </button>
+            <button class="header-btn icon-only" id="themeToggle" onclick="toggleDarkMode()" title="حالت شب / روز">
+                🌙
+            </button>
+        </div>
+    </div>
+
+    <!-- پنل تغییر رنگ و تم -->
+    <div class="theme-panel hidden" id="themePanel">
+        <div class="theme-panel-title">
+            <span>🎨 پالت رنگی برنامه را انتخاب کنید:</span>
+            <span style="opacity: 0.85; font-size: 0.74rem;">ذخیره خودکار</span>
+        </div>
+        <div class="color-swatches">
+            <button class="swatch-btn active" data-theme="blue" onclick="setColorTheme('blue', this)">
+                <i class="swatch-dot" style="background:#2563eb;"></i> آبی اقیانوسی
+            </button>
+            <button class="swatch-btn" data-theme="emerald" onclick="setColorTheme('emerald', this)">
+                <i class="swatch-dot" style="background:#059669;"></i> سبز زمردی
+            </button>
+            <button class="swatch-btn" data-theme="purple" onclick="setColorTheme('purple', this)">
+                <i class="swatch-dot" style="background:#7c3aed;"></i> بنفش سلطنتی
+            </button>
+            <button class="swatch-btn" data-theme="amber" onclick="setColorTheme('amber', this)">
+                <i class="swatch-dot" style="background:#d97706;"></i> نارنجی کهربایی
+            </button>
+            <button class="swatch-btn" data-theme="crimson" onclick="setColorTheme('crimson', this)">
+                <i class="swatch-dot" style="background:#e11d48;"></i> زرشکی مدرن
+            </button>
+            <button class="swatch-btn" data-theme="teal" onclick="setColorTheme('teal', this)">
+                <i class="swatch-dot" style="background:#0891b2;"></i> فیروزه‌ای
+            </button>
+        </div>
     </div>
 </header>
 
@@ -528,7 +768,7 @@
         <div class="control-card">
             <label class="control-label">انتخاب یا جستجوی نام دبیر:</label>
             <div class="search-row">
-                <input type="text" id="teacherSearchInput" placeholder="🔍 تایپ نام استاد (مثلاً: احسانی)..." oninput="filterTeacherDropdown()">
+                <input type="text" id="teacherSearchInput" placeholder="🔍 جستجوی سریع نام استاد..." oninput="filterTeacherDropdown()">
                 <select id="teacherSelect" onchange="selectTeacherFromDropdown()">
                     <option value="">-- انتخاب استاد از لیست --</option>
                 </select>
@@ -559,215 +799,251 @@
 
         <div id="gradeResultArea"></div>
     </div>
-
-    <div class="app-footer">
-        طراحی و توسعه توسط سبحان
-    </div>
 </div>
 
+<footer class="app-footer">
+    <div class="footer-box">
+        <div class="footer-top">
+            <span>🏫 سامانه جامع برنامه هفتگی پایه‌های هفتم، هشتم و نهم</span>
+            <span>🕌 وقت نماز: ساعت ۱۱:۴۵ الی ۱۲:۰۰</span>
+        </div>
+        <div class="footer-credit">
+            طراحی، برنامه‌نویسی و توسعه رابط کاربری توسط <span>سبحان (sobhan)</span>
+        </div>
+        <div class="footer-sub">
+            نسخه حرفه‌ای ویژه دبیران و دانش‌آموزان | قابل نصب بر روی موبایل، تبلت و دسکتاپ
+        </div>
+    </div>
+</footer>
+
 <script>
-    // داده‌های کامل برنامه هفتگی مدرسه (با اصلاح زنگ سوم سه‌شنبه استاد احسانی: علوم)
+    // داده‌های کامل استخراج شده از فایل ورد برنامه هفتگی
     const scheduleData = [
-        // شنبه
-        { day: "شنبه", period: 1, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "علوم", teacher: "کفاش" },
-        { day: "شنبه", period: 2, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "فناوری", teacher: "رضایی" },
-        { day: "شنبه", period: 3, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "ریاضی", teacher: "حافظی" },
+        // ==================== پایه هفتم - کلاس هفتم الف ====================
+        { day: "شنبه", period: 1, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "علوم", teacher: "کفاش", shared: false },
+        { day: "شنبه", period: 2, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "فناوری", teacher: "رضایی", shared: false },
+        { day: "شنبه", period: 3, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "ریاضی", teacher: "حافظی", shared: false },
 
-        { day: "شنبه", period: 1, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "ریاضی", teacher: "حافظی" },
-        { day: "شنبه", period: 2, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "علوم", teacher: "کفاش" },
-        { day: "شنبه", period: 3, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "فناوری", teacher: "رضایی" },
+        { day: "یکشنبه", period: 1, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "مطالعات", teacher: "شهاب", shared: false },
+        { day: "یکشنبه", period: 2, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "عربی", teacher: "اسفندیار", shared: false },
+        { day: "یکشنبه", period: 3, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "فارسی", teacher: "نداف", shared: false },
 
-        { day: "شنبه", period: 1, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "فناوری", teacher: "رضایی" },
-        { day: "شنبه", period: 2, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "ریاضی", teacher: "حافظی" },
-        { day: "شنبه", period: 3, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "علوم", teacher: "کفاش" },
+        { day: "دوشنبه", period: 1, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "پیام", teacher: "سلامت", shared: false },
+        { day: "دوشنبه", period: 2, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "ریاضی", teacher: "حافظی", shared: false },
+        { day: "دوشنبه", period: 3, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "نگارش", teacher: "نداف", shared: false },
 
-        { day: "شنبه", period: 1, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "ریاضی", teacher: "احمدی" },
-        { day: "شنبه", period: 2, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "عربی", teacher: "اسفندیار" },
-        { day: "شنبه", period: 3, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "ورزش", teacher: "سهرابی" },
+        { day: "سه شنبه", period: 1, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "علوم", teacher: "کفاش", shared: true },
+        { day: "سه شنبه", period: 1, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "مطالعات", teacher: "شهاب", shared: true },
+        { day: "سه شنبه", period: 2, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "هنر", teacher: "عبداللهی", shared: false },
+        { day: "سه شنبه", period: 3, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "تفکر", teacher: "نیکو", shared: false },
 
-        { day: "شنبه", period: 1, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "ورزش", teacher: "سهرابی" },
-        { day: "شنبه", period: 2, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "ریاضی", teacher: "احمدی" },
-        { day: "شنبه", period: 3, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "عربی", teacher: "اسفندیار" },
+        { day: "چهارشنبه", period: 1, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "قرآن", teacher: "زیاری", shared: false },
+        { day: "چهارشنبه", period: 2, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "ورزش", teacher: "اکبری", shared: false },
+        { day: "چهارشنبه", period: 3, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "زبان", teacher: "شاهی", shared: false },
 
-        { day: "شنبه", period: 1, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "عربی", teacher: "اسفندیار" },
-        { day: "شنبه", period: 2, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "ورزش", teacher: "سهرابی" },
-        { day: "شنبه", period: 3, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "ریاضی", teacher: "احمدی" },
+        // ==================== پایه هفتم - کلاس هفتم ب ====================
+        { day: "شنبه", period: 1, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "ریاضی", teacher: "حافظی", shared: false },
+        { day: "شنبه", period: 2, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "علوم", teacher: "کفاش", shared: false },
+        { day: "شنبه", period: 3, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "فناوری", teacher: "رضایی", shared: false },
 
-        { day: "شنبه", period: 1, grade: "نهم", section: "الف", className: "نهم الف", subject: "فناوری", teacher: "دارابی" },
-        { day: "شنبه", period: 2, grade: "نهم", section: "الف", className: "نهم الف", subject: "عربی", teacher: "عزیزی" },
-        { day: "شنبه", period: 3, grade: "نهم", section: "الف", className: "نهم الف", subject: "ریاضی", teacher: "محمدی" },
+        { day: "یکشنبه", period: 1, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "فارسی", teacher: "نداف", shared: false },
+        { day: "یکشنبه", period: 2, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "مطالعات", teacher: "شهاب", shared: false },
+        { day: "یکشنبه", period: 3, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "عربی", teacher: "اسفندیار", shared: false },
 
-        { day: "شنبه", period: 1, grade: "نهم", section: "ب", className: "نهم ب", subject: "ریاضی", teacher: "محمدی" },
-        { day: "شنبه", period: 2, grade: "نهم", section: "ب", className: "نهم ب", subject: "فناوری", teacher: "دارابی" },
-        { day: "شنبه", period: 3, grade: "نهم", section: "ب", className: "نهم ب", subject: "عربی", teacher: "عزیزی" },
+        { day: "دوشنبه", period: 1, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "نگارش", teacher: "نداف", shared: false },
+        { day: "دوشنبه", period: 2, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "پیام", teacher: "مومنی", shared: false },
+        { day: "دوشنبه", period: 3, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "ریاضی", teacher: "حافظی", shared: false },
 
-        { day: "شنبه", period: 1, grade: "نهم", section: "ج", className: "نهم ج", subject: "عربی", teacher: "عزیزی" },
-        { day: "شنبه", period: 2, grade: "نهم", section: "ج", className: "نهم ج", subject: "ریاضی", teacher: "محمدی" },
-        { day: "شنبه", period: 3, grade: "نهم", section: "ج", className: "نهم ج", subject: "فناوری", teacher: "دارابی" },
+        { day: "سه شنبه", period: 1, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "زبان", teacher: "بهار", shared: false },
+        { day: "سه شنبه", period: 2, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "مطالعات", teacher: "شهاب", shared: true },
+        { day: "سه شنبه", period: 2, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "علوم", teacher: "کفاش", shared: true },
+        { day: "سه شنبه", period: 3, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "هنر", teacher: "دامغانی", shared: false },
 
-        // یکشنبه
-        { day: "یکشنبه", period: 1, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "مطالعات", teacher: "شهاب" },
-        { day: "یکشنبه", period: 2, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "عربی", teacher: "اسفندیار" },
-        { day: "یکشنبه", period: 3, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "فارسی", teacher: "نداف" },
+        { day: "چهارشنبه", period: 1, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "تفکر", teacher: "دوستمحمدی", shared: false },
+        { day: "چهارشنبه", period: 2, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "قرآن", teacher: "زیاری", shared: false },
+        { day: "چهارشنبه", period: 3, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "ورزش", teacher: "اکبری", shared: false },
 
-        { day: "یکشنبه", period: 1, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "فارسی", teacher: "نداف" },
-        { day: "یکشنبه", period: 2, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "مطالعات", teacher: "شهاب" },
-        { day: "یکشنبه", period: 3, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "عربی", teacher: "اسفندیار" },
+        // ==================== پایه هفتم - کلاس هفتم ج ====================
+        { day: "شنبه", period: 1, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "فناوری", teacher: "رضایی", shared: false },
+        { day: "شنبه", period: 2, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "ریاضی", teacher: "حافظی", shared: false },
+        { day: "شنبه", period: 3, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "علوم", teacher: "کفاش", shared: false },
 
-        { day: "یکشنبه", period: 1, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "عربی", teacher: "اسفندیار" },
-        { day: "یکشنبه", period: 2, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "فارسی", teacher: "نداف" },
-        { day: "یکشنبه", period: 3, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "مطالعات", teacher: "شهاب" },
+        { day: "یکشنبه", period: 1, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "عربی", teacher: "اسفندیار", shared: false },
+        { day: "یکشنبه", period: 2, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "فارسی", teacher: "نداف", shared: false },
+        { day: "یکشنبه", period: 3, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "مطالعات", teacher: "شهاب", shared: false },
 
-        { day: "یکشنبه", period: 1, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "پیام", teacher: "سلامت" },
-        { day: "یکشنبه", period: 2, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "فناوری", teacher: "عباسیان" },
-        { day: "یکشنبه", period: 3, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "مطالعات", teacher: "خانی" },
+        { day: "دوشنبه", period: 1, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "ریاضی", teacher: "حافظی", shared: false },
+        { day: "دوشنبه", period: 2, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "نگارش", teacher: "نداف", shared: false },
+        { day: "دوشنبه", period: 3, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "هنر", teacher: "دامغانی", shared: false },
 
-        { day: "یکشنبه", period: 1, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "فناوری", teacher: "عباسیان" },
-        { day: "یکشنبه", period: 2, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "مطالعات", teacher: "خانی" },
-        { day: "یکشنبه", period: 3, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "تفکر", teacher: "سلامت" },
+        { day: "سه شنبه", period: 1, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "مطالعات", teacher: "شهاب", shared: true },
+        { day: "سه شنبه", period: 1, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "علوم", teacher: "کفاش", shared: true },
+        { day: "سه شنبه", period: 2, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "تفکر", teacher: "نیکو", shared: false },
+        { day: "سه شنبه", period: 3, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "زبان", teacher: "بهار", shared: false },
 
-        { day: "یکشنبه", period: 1, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "مطالعات", teacher: "خانی" },
-        { day: "یکشنبه", period: 2, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "تفکر", teacher: "سلامت" },
-        { day: "یکشنبه", period: 3, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "فناوری", teacher: "عباسیان" },
+        { day: "چهارشنبه", period: 1, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "ورزش", teacher: "اکبری", shared: false },
+        { day: "چهارشنبه", period: 2, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "پیام", teacher: "سلیمانی", shared: false },
+        { day: "چهارشنبه", period: 3, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "قرآن", teacher: "زیاری", shared: false },
 
-        { day: "یکشنبه", period: 1, grade: "نهم", section: "الف", className: "نهم الف", subject: "زبان", teacher: "شاهی" },
-        { day: "یکشنبه", period: 2, grade: "نهم", section: "الف", className: "نهم الف", subject: "فارسی", teacher: "مومنی" },
-        { day: "یکشنبه", period: 3, grade: "نهم", section: "الف", className: "نهم الف", subject: "نگارش", teacher: "ترابی" },
+        // ==================== پایه هشتم - کلاس هشتم الف ====================
+        { day: "شنبه", period: 1, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "ریاضی", teacher: "احمدی", shared: false },
+        { day: "شنبه", period: 2, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "عربی", teacher: "اسفندیار", shared: false },
+        { day: "شنبه", period: 3, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "ورزش", teacher: "سهرابی", shared: false },
 
-        { day: "یکشنبه", period: 1, grade: "نهم", section: "ب", className: "نهم ب", subject: "نگارش", teacher: "ترابی" },
-        { day: "یکشنبه", period: 2, grade: "نهم", section: "ب", className: "نهم ب", subject: "زبان", teacher: "شاهی" },
-        { day: "یکشنبه", period: 3, grade: "نهم", section: "ب", className: "نهم ب", subject: "فارسی", teacher: "مومنی" },
+        { day: "یکشنبه", period: 1, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "پیام", teacher: "سلامت", shared: false },
+        { day: "یکشنبه", period: 2, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "فناوری", teacher: "عباسیان", shared: false },
+        { day: "یکشنبه", period: 3, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "مطالعات", teacher: "خانی", shared: false },
 
-        { day: "یکشنبه", period: 1, grade: "نهم", section: "ج", className: "نهم ج", subject: "فارسی", teacher: "مومنی" },
-        { day: "یکشنبه", period: 2, grade: "نهم", section: "ج", className: "نهم ج", subject: "نگارش", teacher: "ترابی" },
-        { day: "یکشنبه", period: 3, grade: "نهم", section: "ج", className: "نهم ج", subject: "زبان", teacher: "شاهی" },
+        { day: "دوشنبه", period: 1, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "ریاضی", teacher: "احمدی", shared: false },
+        { day: "دوشنبه", period: 2, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "هنر", teacher: "دامغانی", shared: false },
+        { day: "دوشنبه", period: 3, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "قرآن", teacher: "زیاری", shared: false },
 
-        // دوشنبه
-        { day: "دوشنبه", period: 1, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "پیام", teacher: "سلامت" },
-        { day: "دوشنبه", period: 2, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "ریاضی", teacher: "حافظی" },
-        { day: "دوشنبه", period: 3, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "نگارش", teacher: "نداف" },
+        { day: "سه شنبه", period: 1, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "مطالعات", teacher: "خانی", shared: true },
+        { day: "سه شنبه", period: 1, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "علوم", teacher: "احسانی", shared: true },
+        { day: "سه شنبه", period: 2, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "زبان", teacher: "بهار", shared: false },
+        { day: "سه شنبه", period: 3, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "فارسی", teacher: "نداف", shared: false },
 
-        { day: "دوشنبه", period: 1, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "نگارش", teacher: "نداف" },
-        { day: "دوشنبه", period: 2, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "پیام", teacher: "مومنی" },
-        { day: "دوشنبه", period: 3, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "ریاضی", teacher: "حافظی" },
+        { day: "چهارشنبه", period: 1, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "نگارش", teacher: "نداف", shared: false },
+        { day: "چهارشنبه", period: 2, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "علوم", teacher: "احسانی", shared: false },
+        { day: "چهارشنبه", period: 3, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "تفکر", teacher: "دوستمحمدی", shared: false },
 
-        { day: "دوشنبه", period: 1, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "ریاضی", teacher: "حافظی" },
-        { day: "دوشنبه", period: 2, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "نگارش", teacher: "نداف" },
-        { day: "دوشنبه", period: 3, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "هنر", teacher: "دامغانی" },
+        // ==================== پایه هشتم - کلاس هشتم ب ====================
+        { day: "شنبه", period: 1, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "ورزش", teacher: "سهرابی", shared: false },
+        { day: "شنبه", period: 2, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "ریاضی", teacher: "احمدی", shared: false },
+        { day: "شنبه", period: 3, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "عربی", teacher: "اسفندیار", shared: false },
 
-        { day: "دوشنبه", period: 1, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "ریاضی", teacher: "احمدی" },
-        { day: "دوشنبه", period: 2, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "هنر", teacher: "دامغانی" },
-        { day: "دوشنبه", period: 3, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "قرآن", teacher: "زیاری" },
+        { day: "یکشنبه", period: 1, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "فناوری", teacher: "عباسیان", shared: false },
+        { day: "یکشنبه", period: 2, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "مطالعات", teacher: "خانی", shared: false },
+        { day: "یکشنبه", period: 3, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "تفکر", teacher: "سلامت", shared: false },
 
-        { day: "دوشنبه", period: 1, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "قرآن", teacher: "زیاری" },
-        { day: "دوشنبه", period: 2, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "ریاضی", teacher: "احمدی" },
-        { day: "دوشنبه", period: 3, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "پیام", teacher: "مومنی" },
+        { day: "دوشنبه", period: 1, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "قرآن", teacher: "زیاری", shared: false },
+        { day: "دوشنبه", period: 2, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "ریاضی", teacher: "احمدی", shared: false },
+        { day: "دوشنبه", period: 3, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "پیام", teacher: "مومنی", shared: false },
 
-        { day: "دوشنبه", period: 1, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "پیام", teacher: "مومنی" },
-        { day: "دوشنبه", period: 2, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "قرآن", teacher: "زیاری" },
-        { day: "دوشنبه", period: 3, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "ریاضی", teacher: "احمدی" },
+        { day: "سه شنبه", period: 1, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "فارسی", teacher: "نداف", shared: false },
+        { day: "سه شنبه", period: 2, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "هنر", teacher: "دامغانی", shared: false },
+        { day: "سه شنبه", period: 3, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "مطالعات", teacher: "خانی", shared: true },
+        { day: "سه شنبه", period: 3, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "علوم", teacher: "کفاش", shared: true },
 
-        { day: "دوشنبه", period: 1, grade: "نهم", section: "الف", className: "نهم الف", subject: "هنر", teacher: "دامغانی" },
-        { day: "دوشنبه", period: 2, grade: "نهم", section: "الف", className: "نهم الف", subject: "ورزش", teacher: "اکبری" },
-        { day: "دوشنبه", period: 3, grade: "نهم", section: "الف", className: "نهم الف", subject: "قرآن", teacher: "عباسیان" },
+        { day: "چهارشنبه", period: 1, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "علوم", teacher: "کفاش", shared: false },
+        { day: "چهارشنبه", period: 2, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "زبان", teacher: "شاهی", shared: false },
+        { day: "چهارشنبه", period: 3, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "نگارش", teacher: "نداف", shared: false },
 
-        { day: "دوشنبه", period: 1, grade: "نهم", section: "ب", className: "نهم ب", subject: "قرآن", teacher: "عباسیان" },
-        { day: "دوشنبه", period: 2, grade: "نهم", section: "ب", className: "نهم ب", subject: "پیام", teacher: "سلامت" },
-        { day: "دوشنبه", period: 3, grade: "نهم", section: "ب", className: "نهم ب", subject: "ورزش", teacher: "اکبری" },
+        // ==================== پایه هشتم - کلاس هشتم ج ====================
+        { day: "شنبه", period: 1, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "عربی", teacher: "اسفندیار", shared: false },
+        { day: "شنبه", period: 2, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "ورزش", teacher: "سهرابی", shared: false },
+        { day: "شنبه", period: 3, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "ریاضی", teacher: "احمدی", shared: false },
 
-        { day: "دوشنبه", period: 1, grade: "نهم", section: "ج", className: "نهم ج", subject: "ورزش", teacher: "اکبری" },
-        { day: "دوشنبه", period: 2, grade: "نهم", section: "ج", className: "نهم ج", subject: "قرآن", teacher: "عباسیان" },
-        { day: "دوشنبه", period: 3, grade: "نهم", section: "ج", className: "نهم ج", subject: "پیام", teacher: "سلامت" },
+        { day: "یکشنبه", period: 1, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "مطالعات", teacher: "خانی", shared: false },
+        { day: "یکشنبه", period: 2, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "تفکر", teacher: "سلامت", shared: false },
+        { day: "یکشنبه", period: 3, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "فناوری", teacher: "عباسیان", shared: false },
 
-        // سه شنبه
-        { day: "سه شنبه", period: 1, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "علوم", teacher: "کفاش" },
-        { day: "سه شنبه", period: 2, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "مطالعات", teacher: "شهاب" },
-        { day: "سه شنبه", period: 3, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "هنر", teacher: "عبداللهی" },
+        { day: "دوشنبه", period: 1, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "پیام", teacher: "مومنی", shared: false },
+        { day: "دوشنبه", period: 2, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "قرآن", teacher: "زیاری", shared: false },
+        { day: "دوشنبه", period: 3, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "ریاضی", teacher: "احمدی", shared: false },
 
-        { day: "سه شنبه", period: 1, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "تفکر", teacher: "نیکو" },
-        { day: "سه شنبه", period: 2, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "زبان", teacher: "بهار" },
-        { day: "سه شنبه", period: 3, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "مطالعات", teacher: "شهاب" },
+        { day: "سه شنبه", period: 1, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "هنر", teacher: "دامغانی", shared: false },
+        { day: "سه شنبه", period: 2, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "فارسی", teacher: "نداف", shared: false },
+        { day: "سه شنبه", period: 3, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "علوم", teacher: "کفاش", shared: true },
+        { day: "سه شنبه", period: 3, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "مطالعات", teacher: "خانی", shared: true },
 
-        { day: "سه شنبه", period: 1, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "علوم", teacher: "کفاش" },
-        { day: "سه شنبه", period: 2, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "هنر", teacher: "دامغانی" },
-        { day: "سه شنبه", period: 3, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "مطالعات", teacher: "شهاب" },
+        { day: "چهارشنبه", period: 1, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "زبان", teacher: "شاهی", shared: false },
+        { day: "چهارشنبه", period: 2, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "نگارش", teacher: "نداف", shared: false },
+        { day: "چهارشنبه", period: 3, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "علوم", teacher: "کفاش", shared: false },
 
-        { day: "سه شنبه", period: 1, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "علوم", teacher: "کفاش" },
-        { day: "سه شنبه", period: 2, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "تفکر", teacher: "نیکو" },
-        { day: "سه شنبه", period: 3, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "زبان", teacher: "بهار" },
+        // ==================== پایه نهم - کلاس نهم الف ====================
+        { day: "شنبه", period: 1, grade: "نهم", section: "الف", className: "نهم الف", subject: "فناوری", teacher: "دارایی", shared: false },
+        { day: "شنبه", period: 2, grade: "نهم", section: "الف", className: "نهم الف", subject: "عربی", teacher: "عزیزی", shared: false },
+        { day: "شنبه", period: 3, grade: "نهم", section: "الف", className: "نهم الف", subject: "ریاضی", teacher: "محمدی", shared: false },
 
-        { day: "سه شنبه", period: 1, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "مطالعات", teacher: "خانی" },
-        { day: "سه شنبه", period: 2, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "علوم", teacher: "احسانی" },
-        { day: "سه شنبه", period: 3, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "زبان", teacher: "بهار" },
+        { day: "یکشنبه", period: 1, grade: "نهم", section: "الف", className: "نهم الف", subject: "زبان", teacher: "شاهی", shared: false },
+        { day: "یکشنبه", period: 2, grade: "نهم", section: "الف", className: "نهم الف", subject: "فارسی", teacher: "مومنی", shared: false },
+        { day: "یکشنبه", period: 3, grade: "نهم", section: "الف", className: "نهم الف", subject: "نگارش", teacher: "ترابی", shared: false },
 
-        { day: "سه شنبه", period: 1, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "فارسی", teacher: "نداف" },
-        { day: "سه شنبه", period: 2, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "هنر", teacher: "دامغانی" },
-        { day: "سه شنبه", period: 3, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "علوم", teacher: "کفاش" },
+        { day: "دوشنبه", period: 1, grade: "نهم", section: "الف", className: "نهم الف", subject: "هنر", teacher: "دامغانی", shared: false },
+        { day: "دوشنبه", period: 2, grade: "نهم", section: "الف", className: "نهم الف", subject: "ورزش", teacher: "اکبری", shared: false },
+        { day: "دوشنبه", period: 3, grade: "نهم", section: "الف", className: "نهم الف", subject: "قرآن", teacher: "عباسیان", shared: false },
 
-        { day: "سه شنبه", period: 1, grade: "نهم", section: "الف", className: "نهم الف", subject: "علوم", teacher: "احسانی" },
-        { day: "سه شنبه", period: 2, grade: "نهم", section: "الف", className: "نهم الف", subject: "فارسی", teacher: "نداف" },
-        { day: "سه شنبه", period: 3, grade: "نهم", section: "الف", className: "نهم الف", subject: "هنر", teacher: "دامغانی" },
+        { day: "سه شنبه", period: 1, grade: "نهم", section: "الف", className: "نهم الف", subject: "پیام", teacher: "سلیمانی", shared: false },
+        { day: "سه شنبه", period: 2, grade: "نهم", section: "الف", className: "نهم الف", subject: "علوم", teacher: "کفاش", shared: true },
+        { day: "سه شنبه", period: 2, grade: "نهم", section: "الف", className: "نهم الف", subject: "مطالعات", teacher: "احسانی", shared: true },
+        { day: "سه شنبه", period: 3, grade: "نهم", section: "الف", className: "نهم الف", subject: "مطالعات", teacher: "احسانی", shared: false },
 
-        { day: "سه شنبه", period: 1, grade: "نهم", section: "ب", className: "نهم ب", subject: "علوم", teacher: "کفاش" },
-        { day: "سه شنبه", period: 2, grade: "نهم", section: "ب", className: "نهم ب", subject: "مطالعات", teacher: "خانی" },
-        { day: "سه شنبه", period: 3, grade: "نهم", section: "ب", className: "نهم ب", subject: "علوم", teacher: "احسانی" },
+        { day: "چهارشنبه", period: 1, grade: "نهم", section: "الف", className: "نهم الف", subject: "دفاعی", teacher: "اخلاقی", shared: false },
+        { day: "چهارشنبه", period: 2, grade: "نهم", section: "الف", className: "نهم الف", subject: "علوم", teacher: "کفاش", shared: false },
+        { day: "چهارشنبه", period: 3, grade: "نهم", section: "الف", className: "نهم الف", subject: "ریاضی", teacher: "محمدی", shared: false },
 
-        { day: "سه شنبه", period: 1, grade: "نهم", section: "ج", className: "نهم ج", subject: "پیام", teacher: "سلیمانی" },
-        { day: "سه شنبه", period: 2, grade: "نهم", section: "ج", className: "نهم ج", subject: "علوم", teacher: "کفاش" },
-        { day: "سه شنبه", period: 3, grade: "نهم", section: "ج", className: "نهم ج", subject: "علوم", teacher: "احسانی" },
+        // ==================== پایه نهم - کلاس نهم ب ====================
+        { day: "شنبه", period: 1, grade: "نهم", section: "ب", className: "نهم ب", subject: "ریاضی", teacher: "محمدی", shared: false },
+        { day: "شنبه", period: 2, grade: "نهم", section: "ب", className: "نهم ب", subject: "فناوری", teacher: "دارایی", shared: false },
+        { day: "شنبه", period: 3, grade: "نهم", section: "ب", className: "نهم ب", subject: "عربی", teacher: "عزیزی", shared: false },
 
-        // چهارشنبه
-        { day: "چهارشنبه", period: 1, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "قرآن", teacher: "زیاری" },
-        { day: "چهارشنبه", period: 2, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "ورزش", teacher: "اکبری" },
-        { day: "چهارشنبه", period: 3, grade: "هفتم", section: "الف", className: "هفتم الف", subject: "زبان", teacher: "شاهی" },
+        { day: "یکشنبه", period: 1, grade: "نهم", section: "ب", className: "نهم ب", subject: "نگارش", teacher: "ترابی", shared: false },
+        { day: "یکشنبه", period: 2, grade: "نهم", section: "ب", className: "نهم ب", subject: "زبان", teacher: "شاهی", shared: false },
+        { day: "یکشنبه", period: 3, grade: "نهم", section: "ب", className: "نهم ب", subject: "فارسی", teacher: "مومنی", shared: false },
 
-        { day: "چهارشنبه", period: 1, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "تفکر", teacher: "دوستمحمدی" },
-        { day: "چهارشنبه", period: 2, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "قرآن", teacher: "زیاری" },
-        { day: "چهارشنبه", period: 3, grade: "هفتم", section: "ب", className: "هفتم ب", subject: "ورزش", teacher: "اکبری" },
+        { day: "دوشنبه", period: 1, grade: "نهم", section: "ب", className: "نهم ب", subject: "قرآن", teacher: "عباسیان", shared: false },
+        { day: "دوشنبه", period: 2, grade: "نهم", section: "ب", className: "نهم ب", subject: "پیام", teacher: "سلامت", shared: false },
+        { day: "دوشنبه", period: 3, grade: "نهم", section: "ب", className: "نهم ب", subject: "ورزش", teacher: "اکبری", shared: false },
 
-        { day: "چهارشنبه", period: 1, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "ورزش", teacher: "اکبری" },
-        { day: "چهارشنبه", period: 2, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "پیام", teacher: "سلیمانی" },
-        { day: "چهارشنبه", period: 3, grade: "هفتم", section: "ج", className: "هفتم ج", subject: "قرآن", teacher: "زیاری" },
+        { day: "سه شنبه", period: 1, grade: "نهم", section: "ب", className: "نهم ب", subject: "هنر", teacher: "عبداللهی", shared: false },
+        { day: "سه شنبه", period: 2, grade: "نهم", section: "ب", className: "نهم ب", subject: "علوم", teacher: "احسانی", shared: true },
+        { day: "سه شنبه", period: 2, grade: "نهم", section: "ب", className: "نهم ب", subject: "مطالعات", teacher: "شهاب", shared: true },
+        { day: "سه شنبه", period: 3, grade: "نهم", section: "ب", className: "نهم ب", subject: "مطالعات", teacher: "شهاب", shared: false },
 
-        { day: "چهارشنبه", period: 1, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "نگارش", teacher: "نداف" },
-        { day: "چهارشنبه", period: 2, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "علوم", teacher: "احسانی" },
-        { day: "چهارشنبه", period: 3, grade: "هشتم", section: "الف", className: "هشتم الف", subject: "تفکر", teacher: "دوستمحمدی" },
+        { day: "چهارشنبه", period: 1, grade: "نهم", section: "ب", className: "نهم ب", subject: "ریاضی", teacher: "محمدی", shared: false },
+        { day: "چهارشنبه", period: 2, grade: "نهم", section: "ب", className: "نهم ب", subject: "دفاعی", teacher: "اخلاقی", shared: false },
+        { day: "چهارشنبه", period: 3, grade: "نهم", section: "ب", className: "نهم ب", subject: "علوم", teacher: "احسانی", shared: false },
 
-        { day: "چهارشنبه", period: 1, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "علوم", teacher: "کفاش" },
-        { day: "چهارشنبه", period: 2, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "زبان", teacher: "شاهی" },
-        { day: "چهارشنبه", period: 3, grade: "هشتم", section: "ب", className: "هشتم ب", subject: "نگارش", teacher: "نداف" },
+        // ==================== پایه نهم - کلاس نهم ج ====================
+        { day: "شنبه", period: 1, grade: "نهم", section: "ج", className: "نهم ج", subject: "عربی", teacher: "عزیزی", shared: false },
+        { day: "شنبه", period: 2, grade: "نهم", section: "ج", className: "نهم ج", subject: "ریاضی", teacher: "محمدی", shared: false },
+        { day: "شنبه", period: 3, grade: "نهم", section: "ج", className: "نهم ج", subject: "فناوری", teacher: "دارایی", shared: false },
 
-        { day: "چهارشنبه", period: 1, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "زبان", teacher: "شاهی" },
-        { day: "چهارشنبه", period: 2, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "نگارش", teacher: "نداف" },
-        { day: "چهارشنبه", period: 3, grade: "هشتم", section: "ج", className: "هشتم ج", subject: "علوم", teacher: "کفاش" },
+        { day: "یکشنبه", period: 1, grade: "نهم", section: "ج", className: "نهم ج", subject: "فارسی", teacher: "مومنی", shared: false },
+        { day: "یکشنبه", period: 2, grade: "نهم", section: "ج", className: "نهم ج", subject: "نگارش", teacher: "ترابی", shared: false },
+        { day: "یکشنبه", period: 3, grade: "نهم", section: "ج", className: "نهم ج", subject: "زبان", teacher: "شاهی", shared: false },
 
-        { day: "چهارشنبه", period: 1, grade: "نهم", section: "الف", className: "نهم الف", subject: "دفاعی", teacher: "اخلاقی" },
-        { day: "چهارشنبه", period: 2, grade: "نهم", section: "الف", className: "نهم الف", subject: "علوم", teacher: "کفاش" },
-        { day: "چهارشنبه", period: 3, grade: "نهم", section: "الف", className: "نهم الف", subject: "ریاضی", teacher: "محمدی" },
+        { day: "دوشنبه", period: 1, grade: "نهم", section: "ج", className: "نهم ج", subject: "ورزش", teacher: "اکبری", shared: false },
+        { day: "دوشنبه", period: 2, grade: "نهم", section: "ج", className: "نهم ج", subject: "قرآن", teacher: "عباسیان", shared: false },
+        { day: "دوشنبه", period: 3, grade: "نهم", section: "ج", className: "نهم ج", subject: "پیام", teacher: "شاهی", shared: false },
 
-        { day: "چهارشنبه", period: 1, grade: "نهم", section: "ب", className: "نهم ب", subject: "ریاضی", teacher: "محمدی" },
-        { day: "چهارشنبه", period: 2, grade: "نهم", section: "ب", className: "نهم ب", subject: "دفاعی", teacher: "اخلاقی" },
-        { day: "چهارشنبه", period: 3, grade: "نهم", section: "ب", className: "نهم ب", subject: "علوم", teacher: "احسانی" },
+        { day: "سه شنبه", period: 1, grade: "نهم", section: "ج", className: "نهم ج", subject: "علوم", teacher: "احسانی", shared: true },
+        { day: "سه شنبه", period: 1, grade: "نهم", section: "ج", className: "نهم ج", subject: "مطالعات", teacher: "خانی", shared: true },
+        { day: "سه شنبه", period: 2, grade: "نهم", section: "ج", className: "نهم ج", subject: "مطالعات", teacher: "خانی", shared: false },
+        { day: "سه شنبه", period: 3, grade: "نهم", section: "ج", className: "نهم ج", subject: "هنر", teacher: "عبداللهی", shared: false },
 
-        { day: "چهارشنبه", period: 1, grade: "نهم", section: "ج", className: "نهم ج", subject: "علوم", teacher: "احسانی" },
-        { day: "چهارشنبه", period: 2, grade: "نهم", section: "ج", className: "نهم ج", subject: "ریاضی", teacher: "محمدی" },
-        { day: "چهارشنبه", period: 3, grade: "نهم", section: "ج", className: "نهم ج", subject: "دفاعی", teacher: "اخلاقی" }
+        { day: "چهارشنبه", period: 1, grade: "نهم", section: "ج", className: "نهم ج", subject: "علوم", teacher: "احسانی", shared: false },
+        { day: "چهارشنبه", period: 2, grade: "نهم", section: "ج", className: "نهم ج", subject: "ریاضی", teacher: "محمدی", shared: false },
+        { day: "چهارشنبه", period: 3, grade: "نهم", section: "ج", className: "نهم ج", subject: "دفاعی", teacher: "اخلاقی", shared: false }
     ];
 
     const daysOrder = ["شنبه", "یکشنبه", "دوشنبه", "سه شنبه", "چهارشنبه"];
     const periodNames = { 1: "زنگ اول", 2: "زنگ دوم", 3: "زنگ سوم" };
     const allTeachers = [...new Set(scheduleData.map(item => item.teacher))].sort((a, b) => a.localeCompare(b, 'fa'));
 
+    const themeHexMap = {
+        blue: "#1e40af",
+        emerald: "#065f46",
+        purple: "#5b21b6",
+        amber: "#92400e",
+        crimson: "#9f1239",
+        teal: "#155e75"
+    };
+
     let currentGrade = "هفتم";
     let currentSection = "الف";
 
-    // مقداردهی اولیه صفحه
     window.addEventListener("DOMContentLoaded", () => {
-        // بازیابی تم ذخیره شده
-        if (localStorage.getItem("theme") === "dark") {
+        // بازیابی تم و حالت شب
+        const savedDark = localStorage.getItem("darkMode") === "true";
+        if (savedDark) {
             document.body.classList.add("dark-mode");
             document.getElementById("themeToggle").textContent = "☀️";
         }
+
+        const savedColor = localStorage.getItem("colorTheme") || "blue";
+        applyColorTheme(savedColor);
 
         populateTeacherSelect(allTeachers);
 
@@ -783,10 +1059,30 @@
         renderGradeSchedule();
     });
 
-    function toggleTheme() {
+    function toggleThemePanel() {
+        document.getElementById("themePanel").classList.toggle("hidden");
+    }
+
+    function toggleDarkMode() {
         const isDark = document.body.classList.toggle("dark-mode");
         document.getElementById("themeToggle").textContent = isDark ? "☀️" : "🌙";
-        localStorage.setItem("theme", isDark ? "dark" : "light");
+        localStorage.setItem("darkMode", isDark);
+    }
+
+    function setColorTheme(themeName, btnEl) {
+        applyColorTheme(themeName);
+        localStorage.setItem("colorTheme", themeName);
+    }
+
+    function applyColorTheme(themeName) {
+        document.body.setAttribute("data-color", themeName);
+        const metaTheme = document.getElementById("metaThemeColor");
+        if (metaTheme && themeHexMap[themeName]) {
+            metaTheme.setAttribute("content", themeHexMap[themeName]);
+        }
+        document.querySelectorAll(".swatch-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.getAttribute("data-theme") === themeName);
+        });
     }
 
     function switchMode(mode) {
@@ -828,7 +1124,6 @@
         const filtered = allTeachers.filter(t => t.includes(query));
         populateTeacherSelect(filtered);
 
-        // اگر فقط یک نتیجه دقیق پیدا شد، خودکار انتخاب و نمایش بده
         if (filtered.length === 1) {
             document.getElementById("teacherSelect").value = filtered[0];
             selectTeacherFromDropdown();
@@ -841,7 +1136,6 @@
         renderTeacherSchedule(val);
     }
 
-    // پرش مستقیم از بخش پایه‌ها به برنامه یک دبیر خاص
     function jumpToTeacher(teacherName) {
         switchMode("teacher");
         document.getElementById("teacherSearchInput").value = "";
@@ -852,14 +1146,14 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // رندر برنامه دبیر (با جداسازی حرفه‌ای روزهای حضور و روزهای عدم حضور)
+    // رندر برنامه اختصاصی هر دبیر (تفکیک حرفه‌ای روزهای حضور و عدم حضور)
     function renderTeacherSchedule(teacherName) {
         const area = document.getElementById("teacherResultArea");
 
         if (!teacherName) {
             area.innerHTML = `
                 <div class="empty-placeholder">
-                    👆 نام خود را از کادر بالا انتخاب یا جستجو کنید تا روزهای حضور و روزهای آزاد شما نمایش داده شود.
+                    👆 نام دبیر را از کادر بالا انتخاب یا جستجو کنید تا روزهای حضور در مدرسه و روزهای آزاد نمایش داده شود.
                 </div>`;
             return;
         }
@@ -891,7 +1185,7 @@
             </div>
         `;
 
-        // بخش اول: روزهایی که استاد حضور دارد
+        // بخش اول: روزهای حضور
         html += `
             <div class="section-heading present-title">
                 <span>✅ روزهای حضور در مدرسه (${presentDays.length} روز)</span>
@@ -915,12 +1209,15 @@
                     matches.forEach(m => {
                         html += `
                             <div class="slot-box filled">
-                                <div class="slot-period-tag">
-                                    <span>⏰ ${periodNames[p]}</span>
-                                    <span>پایه ${m.grade}</span>
+                                <div>
+                                    <div class="slot-period-tag">
+                                        <span>⏰ ${periodNames[p]}</span>
+                                        <span>پایه ${m.grade}</span>
+                                    </div>
+                                    <div class="slot-main-title">کلاس ${m.className}</div>
+                                    <div class="slot-sub-title">📘 درس: ${m.subject}</div>
                                 </div>
-                                <div class="slot-main-title">کلاس ${m.className}</div>
-                                <div class="slot-sub-title">📘 درس: ${m.subject}</div>
+                                ${m.shared ? `<div class="shared-badge">🔄 یک هفته در میان (مشترک)</div>` : ''}
                             </div>
                         `;
                     });
@@ -941,7 +1238,7 @@
             `;
         });
 
-        // بخش دوم: روزهایی که استاد در مدرسه نیست (کاملاً جدا)
+        // بخش دوم: روزهای عدم حضور
         html += `
             <div class="section-heading absent-title">
                 <span>🏠 روزهای عدم حضور در مدرسه (${absentDays.length} روز)</span>
@@ -952,7 +1249,7 @@
         if (absentDays.length > 0) {
             html += `
                 <div style="font-size: 0.88rem; color: var(--text-secondary); font-weight: 600;">
-                    استاد ${teacherName} در روزهای زیر کلاسی در مدرسه ندارند:
+                    استاد ${teacherName} در روزهای زیر هیچ کلاسی در مدرسه ندارند:
                 </div>
                 <div class="off-days-list">
                     ${absentDays.map(d => `<div class="off-day-pill">⛔ ${d}</div>`).join('')}
@@ -961,7 +1258,7 @@
         } else {
             html += `
                 <div style="font-size: 0.9rem; color: var(--success-text); font-weight: 700;">
-                    🌟 استاد ${teacherName} در تمام ۵ روز هفته (شنبه تا چهارشنبه) در مدرسه حضور دارند.
+                    🌟 استاد ${teacherName} در هر ۵ روز هفته (شنبه تا چهارشنبه) در مدرسه حضور دارند.
                 </div>
             `;
         }
@@ -970,7 +1267,6 @@
         area.innerHTML = html;
     }
 
-    // انتخاب پایه
     function selectGrade(grade, btnEl) {
         currentGrade = grade;
         document.querySelectorAll("#gradePills .pill-btn").forEach(b => b.classList.remove("active"));
@@ -978,7 +1274,6 @@
         renderGradeSchedule();
     }
 
-    // انتخاب کلاس
     function selectClass(section, btnEl) {
         currentSection = section;
         document.querySelectorAll("#classPills .pill-btn").forEach(b => b.classList.remove("active"));
@@ -986,7 +1281,7 @@
         renderGradeSchedule();
     }
 
-    // رندر برنامه بر اساس پایه و کلاس
+    // رندر برنامه پایه‌ها و کلاس‌ها (با پشتیبانی کامل از زنگ‌های مشترک سه‌شنبه)
     function renderGradeSchedule() {
         const area = document.getElementById("gradeResultArea");
         const sectionsToShow = currentSection === "همه" ? ["الف", "ب", "ج"] : [currentSection];
@@ -997,7 +1292,7 @@
             html += `
                 <div class="day-card">
                     <div class="day-card-header grade-header">
-                        <span>📅 ${day} — پایه ${currentGrade} ${currentSection === "همه" ? "(همه کلاس‌ها)" : `کلاس ${currentSection}`}</span>
+                        <span>📅 ${day} — پایه ${currentGrade} ${currentSection === "همه" ? "(هر سه کلاس)" : `کلاس ${currentSection}`}</span>
                     </div>
             `;
 
@@ -1007,23 +1302,30 @@
                 );
 
                 if (currentSection === "همه") {
-                    html += `<div style="padding: 10px 14px 0 14px; font-weight: 800; color: var(--primary); font-size: 0.92rem;">🔹 کلاس ${currentGrade} ${sec}</div>`;
+                    html += `<div style="padding: 12px 14px 0 14px; font-weight: 800; color: var(--primary); font-size: 0.94rem;">🔹 کلاس ${currentGrade} ${sec}</div>`;
                 }
 
                 html += `<div class="slots-container">`;
                 [1, 2, 3].forEach(p => {
-                    const slot = classItems.find(s => s.period === p);
-                    if (slot) {
+                    const slots = classItems.filter(s => s.period === p);
+                    if (slots.length > 0) {
                         html += `
                             <div class="slot-box filled">
-                                <div class="slot-period-tag">
-                                    <span>⏰ ${periodNames[p]}</span>
-                                    <span>${slot.className}</span>
+                                <div>
+                                    <div class="slot-period-tag">
+                                        <span>⏰ ${periodNames[p]}</span>
+                                        <span>${slots[0].className}</span>
+                                    </div>
+                                    ${slots.map((slot, idx) => `
+                                        <div class="${idx > 0 ? 'dual-divider' : ''}">
+                                            <div class="slot-main-title">📘 ${slot.subject}</div>
+                                            <button class="clickable-teacher" onclick="jumpToTeacher('${slot.teacher}')" title="مشاهده برنامه کامل استاد ${slot.teacher}">
+                                                👨‍🏫 استاد ${slot.teacher}
+                                            </button>
+                                        </div>
+                                    `).join('')}
                                 </div>
-                                <div class="slot-main-title">📘 ${slot.subject}</div>
-                                <button class="clickable-teacher" onclick="jumpToTeacher('${slot.teacher}')" title="مشاهده برنامه این دبیر">
-                                    👨‍🏫 استاد ${slot.teacher}
-                                </button>
+                                ${slots.length > 1 ? `<div class="shared-badge">🔄 برنامه یک هفته در میان</div>` : ''}
                             </div>
                         `;
                     }
